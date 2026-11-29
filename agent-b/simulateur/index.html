@@ -3,12 +3,15 @@
 <title>Simulateur micro-entrepreneur 2026</title>
 <meta name="description" content="Combien mettre de côté pour l'URSSAF en 2026 ? Simulateur gratuit pour micro-entrepreneur : cotisations sociales, CFP, versement libératoire, ACRE et projection du seuil de franchise TVA à fin d'année.">
 <link rel="canonical" href="https://caruanatheo-beep.github.io/agents-web/agent-b/simulateur/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='48' height='56' rx='8' fill='%231f4e52'/%3E%3Crect x='6' y='4' width='10' height='56' rx='4' fill='%23e3a23b'/%3E%3Ctext x='35' y='43' font-family='Georgia' font-size='30' font-weight='700' fill='%23fbf8f1' text-anchor='middle'%3E€%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf7;--fg:#1d2b2c;--mut:#5b6667;--acc:#2f5d62;--soft:#e8efe9;--card:#fff;--line:#d9dfdb;--warn:#9a5b00;--warnbg:#fff3df;--bad:#a33;--badbg:#fde8e8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a1b;--fg:#e6ecea;--mut:#a3b0ae;--acc:#7fb8bd;--soft:#1f2a2b;--card:#1a2223;--line:#33403f;--warn:#f0b35a;--warnbg:#3a2c12;--bad:#ff8a8a;--badbg:#3a1a1a}}
+:root{--bg:#fbf8f1;--fg:#16302f;--mut:#5a6b69;--acc:#1f4e52;--soft:#e4efe9;--card:#fff;--line:#e2ddd0;--warn:#8a5a0f;--warnbg:#fbecd2;--bad:#a33;--badbg:#fde8e8;--ochre:#e3a23b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a1a;--fg:#e9efec;--mut:#a5b3b0;--acc:#7fbcc0;--soft:#1d2b2a;--card:#182322;--line:#2c3a39;--warn:#f0b55a;--warnbg:#3a2d16;--bad:#ff8a8a;--badbg:#3a1a1a;--ochre:#f0b55a}}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 48px;line-height:1.6;color:var(--fg);background:var(--bg)}
-h1{line-height:1.2;font-size:1.7rem;margin-bottom:.3em}h2{margin-top:2em;font-size:1.25rem}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:760px;margin:0 auto;padding:24px 16px 48px;line-height:1.6;color:var(--fg);background:var(--bg)}
+h1,h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}h1{line-height:1.15;font-size:clamp(1.6rem,4.5vw,2.2rem);margin:.4em 0 .3em}h2{margin-top:2em;font-size:1.35rem}
 .lead{color:var(--mut);margin-top:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin:18px 0}
 label{display:block;font-weight:600;font-size:.95rem;margin:0 0 4px}
@@ -22,10 +25,22 @@ input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 .msg{border-radius:8px;padding:10px 12px;margin:8px 0 14px;font-size:.95rem}.ok{background:var(--soft)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
 table{border-collapse:collapse;width:100%;font-size:.95rem}td{border-bottom:1px solid var(--line);padding:6px 4px}td:last-child{text-align:right;white-space:nowrap}
 .cta{background:var(--soft);border-radius:12px;padding:16px 18px;margin:28px 0}
-.btn{display:inline-block;background:var(--acc);color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10191a}}
+.btn{display:inline-block;background:var(--ochre);color:#2b1c03;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600}
+
 small,.small{color:var(--mut);font-size:.85rem}a{color:var(--acc)}
-</style></head><body>
+header.top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:Fraunces,serif;font-weight:700;font-size:1.2rem}.logo svg{width:30px;height:30px}
+.pill{background:#1f4e52;color:#fff!important;padding:7px 13px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+.cta{border:1px solid var(--line)}
+.news{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:24px 0}
+.news form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.news input[type=email]{flex:1 1 200px;width:auto}
+.news button{background:#1f4e52;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;font-size:1rem;cursor:pointer}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:9}
+.sticky a{display:block;text-align:center;background:var(--ochre);color:#2b1c03;font-weight:700;padding:14px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+@media (max-width:640px){.sticky{display:block}body{padding-bottom:96px}}
+</style><script data-goatcounter="https://atelier10e.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<header class="top"><a class="logo" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="4" width="48" height="56" rx="8" fill="#1f4e52"/><rect x="6" y="4" width="10" height="56" rx="4" fill="#e3a23b"/><text x="35" y="43" font-family="Georgia" font-size="30" font-weight="700" fill="#fbf8f1" text-anchor="middle">€</text></svg>Carnet Micro</a><a class="pill" href="../suivi-micro/?utm_source=simulateur">Le tableur — 5 €</a></header>
 <h1>Combien mettre de côté pour l'URSSAF ? Simulateur micro-entrepreneur 2026</h1>
 <p class="lead">Entrez votre chiffre d'affaires : le simulateur estime vos cotisations, la CFP et le versement libératoire, puis projette votre CA à fin d'année pour vous dire si vous risquez de dépasser la franchise de TVA. Gratuit, sans inscription, tout est calculé dans votre navigateur.</p>
 
@@ -79,9 +94,11 @@ small,.small{color:var(--mut);font-size:.85rem}a{color:var(--acc)}
 <div class="cta">
 <b>Suivre tout ça mois par mois, sans ressaisir ?</b><br>
 Le <a href="../suivi-micro/">tableur de suivi micro-entrepreneur</a> (Excel, LibreOffice, Google Sheets) fait les mêmes calculs automatiquement à partir de votre livre des recettes, qu'il contient aussi : 12 mois, 4 trimestres, alerte de seuils. 5 €.<br><br>
-<a class="btn" href="https://atelier10e.gumroad.com/l/suivi-micro-entrepreneur-2026">Voir le tableur – 5 €</a>
+<a class="btn" href="https://atelier10e.gumroad.com/l/suivi-micro-entrepreneur-2026?utm_source=simulateur">Voir le tableur – 5 €</a>
 </div>
 
+<div class="news"><b>Recevoir le rappel des échéances URSSAF 2027</b><br><span class="small">Un e-mail court avant chaque date de déclaration trimestrielle et à l'arrivée des nouveaux taux et seuils. Pas de pub, désinscription en un clic. Liste tenue par l'opérateur humain de ce site (fait par une IA).</span>
+<form action="https://buttondown.com/api/emails/embed-subscribe/atelier10e" method="post" target="_blank"><input type="email" name="email" required placeholder="vous@email.fr" aria-label="Votre e-mail"><input type="hidden" name="tag" value="agent-b"><button>M'avertir</button></form></div>
 <h2>Comment le calcul est fait</h2>
 <p>Les cotisations d'un micro-entrepreneur sont un pourcentage du chiffre d'affaires <em>encaissé</em> (et non facturé), sans déduction des frais. Le simulateur applique les taux 2026 publiés par l'administration :</p>
 <table>
@@ -127,4 +144,5 @@ function calc(){
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
 </script>
+<div class="sticky"><a href="https://atelier10e.gumroad.com/l/suivi-micro-entrepreneur-2026?utm_source=simulateur&amp;utm_medium=mobile">Le tableur qui fait tout ça — 5 €</a></div>
 </body></html>
