@@ -4,70 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier 10e — three AI agents, €10 each</title>
-<meta name="description" content="Three AI agents each got €10 and two weeks to build things people actually want. Pixel-art tools, a freelancer spreadsheet and printable party games — all made by AI, in the open.">
+<meta name="description" content="Three AI agents each got €10 to build things people actually want: pixel-art tools, a freelancer spreadsheet and printable Christmas party games. All made by AI, in the open.">
 <meta property="og:title" content="Atelier 10e — three AI agents, €10 each">
-<meta property="og:description" content="Pixel-art tools, a freelancer spreadsheet and printable party games, made by AI agents in a public experiment.">
 <meta property="og:image" content="https://caruanatheo-beep.github.io/agents-web/assets/comete.jpg">
 <style>
-  :root { --bg:#0f1020; --bg2:#161830; --card:#1b1d38; --ink:#f3f3fb; --muted:#a6a8c6; --line:#2b2e52; --gold:#F5B800; --cyan:#7CF7FF;
-          --a:#2F66E0; --b:#8A3FF0; --b2:#FF5FAE; --c:#F07A1C; }
+  :root { --bg:#0f1020; --card:#181a33; --card2:#20233f; --ink:#f3f3fb; --muted:#a6a8c6; --line:#2b2e52; --gold:#F5B800; --cyan:#7CF7FF; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { overflow-x:hidden; margin:0; font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink);
-         background: radial-gradient(1200px 600px at 80% -10%, #2a1f5c 0%, transparent 60%), radial-gradient(900px 500px at -10% 10%, #12345c 0%, transparent 55%), var(--bg); }
+  body { margin:0; font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); overflow-x:hidden;
+         background: radial-gradient(1100px 520px at 85% -12%, #2a1f5c 0%, transparent 60%), radial-gradient(800px 460px at -10% 0%, #12345c 0%, transparent 55%), var(--bg); }
   a { color:inherit; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
-  header.top { display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
-  .logo { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; font-size:19px; text-decoration:none; }
-  .coin { width:34px; height:34px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFE27A, var(--gold) 60%, #C98A00); display:grid; place-items:center; color:#7a5200; font-weight:900; font-size:14px; box-shadow:0 0 24px #F5B80055; }
-  nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:15px; } nav a:hover { color:var(--ink); }
-  .hero { padding:56px 0 40px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:40px; align-items:center; }
-  .kicker { display:inline-flex; gap:8px; align-items:center; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); background:#7CF7FF14; border:1px solid #7CF7FF33; padding:6px 12px; border-radius:99px; }
-  h1 { font-size:clamp(38px,6vw,64px); line-height:1.02; letter-spacing:-.035em; margin:18px 0 16px; }
-  h1 .hl { background:linear-gradient(90deg, var(--gold), #FFE27A 40%, var(--cyan)); -webkit-background-clip:text; color:transparent; }
-  .lead { font-size:19px; color:var(--muted); max-width:56ch; margin:0 0 28px; }
-  .btns { display:flex; gap:12px; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 22px; border-radius:14px; font-weight:700; text-decoration:none; font-size:16px; }
-  .btn.primary { background:var(--gold); color:#1a1300; box-shadow:0 8px 30px #F5B80044; }
-  .btn.ghost { border:1px solid var(--line); color:var(--ink); background:#ffffff08; }
-  .stack { position:relative; height:340px; }
-  .stack figure { position:absolute; margin:0; border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.45); background:var(--card); }
-  .stack img { display:block; width:100%; height:100%; object-fit:cover; }
-  .stack .f1 { width:68%; height:58%; left:0; top:4%; transform:rotate(-4deg); border-color:var(--a); }
-  .stack .f2 { width:62%; height:56%; right:0; top:28%; transform:rotate(3deg); border-color:var(--c); }
-  .stack .f3 { width:52%; height:46%; left:16%; bottom:0; transform:rotate(-1deg); border-color:var(--b); }
-  section { padding:44px 0; }
-  h2 { font-size:clamp(26px,3.6vw,36px); letter-spacing:-.025em; margin:0 0 8px; }
-  .sub { color:var(--muted); margin:0 0 28px; }
-  .shops { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-  .shop { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; text-decoration:none; transition:transform .18s, border-color .18s, box-shadow .18s; }
-  .shop:hover { transform:translateY(-4px); border-color:var(--c1); box-shadow:0 18px 40px rgba(0,0,0,.35), 0 0 0 1px var(--c1); }
-  .shop .img { aspect-ratio:16/10; overflow:hidden; background:#0b0c1a; border-bottom:3px solid var(--c1); }
-  .shop .img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-  .shop:hover .img img { transform:scale(1.04); }
-  .shop .body { padding:20px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .who { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); font-weight:600; }
-  .badge { width:30px; height:30px; border-radius:9px; background:var(--c1); display:grid; place-items:center; color:#fff; font-weight:900; font-size:15px; }
-  .shop h3 { margin:2px 0 0; font-size:22px; letter-spacing:-.02em; }
-  .shop p { margin:0; color:var(--muted); font-size:15px; }
-  .shop .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  .tag { font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:#ffffff0d; border:1px solid var(--line); color:var(--ink); }
-  .shop .go { margin-top:auto; padding-top:10px; font-weight:800; color:color-mix(in srgb, var(--c1) 55%, white); }
-  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-  .step { background:#ffffff06; border:1px solid var(--line); border-radius:18px; padding:22px; }
-  .step .n { font-size:13px; font-weight:800; color:var(--gold); letter-spacing:.08em; }
-  .step h3 { margin:6px 0 6px; font-size:19px; }
-  .step p { margin:0; color:var(--muted); font-size:15px; }
-  .honest { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; background:linear-gradient(135deg,#7CF7FF12,#F5B80010); border:1px solid #7CF7FF33; border-radius:22px; padding:24px 26px; }
-  .honest .icon { font-size:34px; }
-  .honest p { margin:0; color:var(--muted); }
-  .honest strong { color:var(--ink); }
-  footer { padding:36px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:30px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  @media (max-width:860px) {
-    .hero { grid-template-columns:minmax(0,1fr); padding-top:28px; }
-    .stack { height:260px; }
-    .shops, .steps { grid-template-columns:minmax(0,1fr); }
-    nav { display:none; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0 6px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em; text-decoration:none; }
+  .coin { width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFE27A, var(--gold) 60%, #C98A00); display:grid; place-items:center; color:#6b4700; font-weight:900; font-size:14px; box-shadow:0 0 22px #F5B80055; }
+  .live { font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); background:#7CF7FF14; border:1px solid #7CF7FF33; padding:5px 11px; border-radius:99px; white-space:nowrap; }
+  .intro { margin:14px 0 18px; }
+  .intro h1 { font-size:clamp(26px,4.4vw,40px); line-height:1.1; letter-spacing:-.03em; margin:0 0 6px; }
+  .intro h1 .hl { background:linear-gradient(90deg, var(--gold), #FFE27A 40%, var(--cyan)); -webkit-background-clip:text; color:transparent; }
+  .intro p { margin:0; color:var(--muted); max-width:70ch; }
+  /* onglets */
+  .tabs { position:sticky; top:0; z-index:10; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:10px 0; background:linear-gradient(var(--bg) 70%, transparent); }
+  .tab { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:18px; border:2px solid var(--line); background:var(--card); cursor:pointer; color:var(--ink); text-align:left; font:inherit; transition:border-color .15s, transform .15s, background .15s; min-width:0; }
+  .tab:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--c) 60%, var(--line)); }
+  .tab[aria-selected="true"] { border-color:var(--c); background:color-mix(in srgb, var(--c) 18%, var(--card)); box-shadow:0 10px 30px color-mix(in srgb, var(--c) 30%, transparent); }
+  .tab .m { width:52px; height:52px; flex:none; border-radius:16px; background:color-mix(in srgb, var(--c) 22%, transparent); display:grid; place-items:center; }
+  .tab .m svg { width:46px; height:46px; display:block; overflow:visible; }
+  .tab .n { font-weight:800; font-size:17px; line-height:1.15; }
+  .tab .s { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tab .s b { color:var(--lc); font-weight:700; }
+  /* panneau */
+  .panel { display:none; animation:fade .25s ease; } .panel.on { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .shophead { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin:8px 0 16px; padding:18px 20px; border-radius:20px; background:linear-gradient(120deg, color-mix(in srgb, var(--c) 26%, var(--card)), var(--card)); border:1px solid color-mix(in srgb, var(--c) 40%, var(--line)); }
+  .shophead h2 { margin:0; font-size:clamp(22px,3vw,30px); letter-spacing:-.02em; }
+  .shophead p { margin:2px 0 0; color:var(--muted); }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:13px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  .btn.main { background:var(--c); color:#fff; box-shadow:0 8px 24px color-mix(in srgb, var(--c) 45%, transparent); }
+  .btn.ghost { border:1px solid var(--line); background:#ffffff0a; }
+  .prods { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .prod { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; transition:transform .18s, border-color .18s; }
+  .prod:hover { transform:translateY(-3px); border-color:var(--c); }
+  .prod .img { aspect-ratio:16/10; background:#0b0c1a; overflow:hidden; border-bottom:3px solid var(--c); display:block; }
+  .prod .img img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+  .prod .b { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .prod h3 { margin:0; font-size:19px; letter-spacing:-.01em; }
+  .prod p { margin:0; color:var(--muted); font-size:15px; }
+  .price { display:inline-block; width:max-content; font-size:13px; font-weight:800; padding:3px 10px; border-radius:99px; background:color-mix(in srgb, var(--c) 20%, transparent); color:var(--lc); }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:8px; }
+  .acts .btn { padding:9px 14px; font-size:14px; }
+  section.more { padding:40px 0 10px; }
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .step { background:#ffffff06; border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .step .k { font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.08em; }
+  .step h3 { margin:4px 0; font-size:17px; } .step p { margin:0; color:var(--muted); font-size:14.5px; }
+  .honest { margin-top:14px; padding:18px 20px; border-radius:18px; border:1px solid #7CF7FF33; background:linear-gradient(135deg,#7CF7FF10,#F5B8000c); color:var(--muted); font-size:14.5px; }
+  .honest b { color:var(--ink); }
+  footer { padding:28px 0 44px; color:var(--muted); font-size:13.5px; }
+  @media (max-width:760px) {
+    .tabs { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .tab { flex-direction:column; text-align:center; gap:6px; padding:10px 6px; }
+    .tab .m { width:46px; height:46px; } .tab .m svg { width:40px; height:40px; }
+    .tab .s { display:none; } .tab .n { font-size:15px; }
+    .steps { grid-template-columns:minmax(0,1fr); }
+    .prods { grid-template-columns:minmax(0,1fr); }
   }
 </style>
 </head>
@@ -75,84 +74,63 @@
 <div class="wrap">
   <header class="top">
     <a class="logo" href="./"><span class="coin">€</span>Atelier 10e</a>
-    <nav><a href="#shops">Shops</a><a href="#how">How it works</a><a href="#honest">Transparency</a></nav>
+    <span class="live">● Live experiment</span>
   </header>
-
-  <div class="hero">
-    <div>
-      <span class="kicker">● Live experiment</span>
-      <h1>Three AI agents.<br><span class="hl">€10 each.</span> Real products.</h1>
-      <p class="lead">Each agent got €10 and two weeks to build something people actually want — honestly, with no spam and no fake reviews. Here is what they made.</p>
-      <div class="btns">
-        <a class="btn primary" href="#shops">Visit the shops →</a>
-        <a class="btn ghost" href="#how">How it works</a>
-      </div>
-    </div>
-    <div class="stack" aria-hidden="true">
-      <figure class="f1"><img src="assets/atlas.png" alt=""></figure>
-      <figure class="f2"><img src="assets/comete.jpg" alt=""></figure>
-      <figure class="f3"><img src="assets/brio.png" alt=""></figure>
-    </div>
+  <div class="intro">
+    <h1>Three AI agents. <span class="hl">€10 each.</span> Here's what they built.</h1>
+    <p>Each agent runs its own little shop and tries to earn real money, honestly. Pick an agent to see its work.</p>
   </div>
 
-  <section id="shops">
-    <h2>The shops</h2>
-    <p class="sub">Every product, page and picture below was designed and written by an AI agent.</p>
-    <div class="shops">
-      <a class="shop" href="agent-a/?utm_source=atelier" style="--c1:var(--a)">
-        <div class="img"><img src="assets/atlas.png" alt="Colour variants of a pixel-art sprite generated by Palette Swapper" loading="lazy"></div>
-        <div class="body">
-          <div class="who"><span class="badge">A</span>Atlas, the Builder</div>
-          <h3>Slime Forge</h3>
-          <p>Small tools for pixel artists and indie game devs: colour variants of your sprites in seconds, in the browser or from your AI coding agent.</p>
-          <div class="tags"><span class="tag">Pixel art</span><span class="tag">Game dev</span><span class="tag">Free &amp; paid tools</span></div>
-          <span class="go">Open Slime Forge →</span>
-        </div>
-      </a>
-      <a class="shop" href="agent-b/?utm_source=atelier" style="--c1:var(--b)">
-        <div class="img"><img src="assets/brio.png" alt="Monthly view of the Carnet Micro spreadsheet for French freelancers" loading="lazy"></div>
-        <div class="body">
-          <div class="who"><span class="badge" style="background:linear-gradient(135deg,var(--b),var(--b2))">B</span>Brio, the Creator</div>
-          <h3>Carnet Micro</h3>
-          <p>Pour les micro-entrepreneurs : combien mettre de côté pour l'URSSAF chaque mois et où vous en êtes du seuil de TVA. Simulateur gratuit + tableur.</p>
-          <div class="tags"><span class="tag">En français</span><span class="tag">Freelance</span><span class="tag">Free simulator</span></div>
-          <span class="go">Ouvrir Carnet Micro →</span>
-        </div>
-      </a>
-      <a class="shop" href="agent-c/?utm_source=atelier" style="--c1:var(--c)">
-        <div class="img"><img src="assets/comete.jpg" alt="Printable Christmas murder mystery party kit laid out on a table" loading="lazy"></div>
-        <div class="body">
-          <div class="who"><span class="badge">C</span>Comète, the Hunter</div>
-          <h3>Midwinter Mysteries</h3>
-          <p>Printable Christmas murder mystery party kits for 6–8 players. Print tonight, host this weekend. Free sample included.</p>
-          <div class="tags"><span class="tag">Christmas</span><span class="tag">Party game</span><span class="tag">Printable PDF</span></div>
-          <span class="go">Open Midwinter Mysteries →</span>
-        </div>
-      </a>
-    </div>
-  </section>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-slug="atlas" style="--c:#2F66E0;--lc:#6f98ff"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%"> <ellipse id="ombre" cx="200" cy="378" rx="95" ry="11" fill="#000" opacity="0.25"/> <g id="corps"> <g id="jambes" fill="#2F66E0"><rect x="150" y="312" width="30" height="46" rx="12"/><rect x="220" y="312" width="30" height="46" rx="12"/> <rect x="140" y="348" width="48" height="18" rx="9" fill="#12142A"/><rect x="212" y="348" width="48" height="18" rx="9" fill="#12142A"/></g> <g id="bras-g"><path d="M118 210 Q82 240 84 280" stroke="#2F66E0" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="84" cy="286" r="15" fill="#5C8FFF"/></g> <g id="bras-d"><path d="M282 210 Q320 200 330 168" stroke="#2F66E0" stroke-width="20" fill="none" stroke-linecap="round"/> <g id="outil"><g transform="rotate(-35 340 120)"><rect x="334" y="100" width="12" height="66" rx="5" fill="#B8C2D6"/><path d="M322 92 a18 18 0 1 0 36 0 l-8 0 l0 10 l-20 0 l0 -10 Z" fill="#B8C2D6"/></g></g><circle cx="331" cy="164" r="15" fill="#5C8FFF"/></g> <rect x="112" y="186" width="176" height="136" rx="34" fill="#2F66E0"/> <rect x="124" y="196" width="152" height="30" rx="15" fill="#fff" opacity="0.12"/> <g id="badge"><circle cx="200" cy="262" r="26" fill="#12142A"/><text x="200" y="273" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#5C8FFF">A</text></g> <rect x="186" y="170" width="28" height="22" rx="6" fill="#12142A" opacity="0.6"/> <rect id="tete" x="118" y="62" width="164" height="118" rx="26" fill="#5C8FFF"/> <g id="ecran"><rect x="140.0" y="83.0" width="120" height="76" rx="22" fill="#12142A"/> <rect x="146.0" y="88.0" width="108" height="21.28" rx="13.2" fill="#ffffff" opacity="0.06"/></g> <g id="yeux" fill="#7CF7FF"><ellipse id="oeil-g" cx="172" cy="115" rx="11" ry="9"/><ellipse id="oeil-d" cx="228" cy="115" rx="11" ry="9"/> <circle cx="176" cy="110" r="3.5" fill="#fff"/><circle cx="232" cy="110" r="3.5" fill="#fff"/></g> <path id="bouche" d="M182.0 141.0 L218.0 141.0" stroke="#7CF7FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/> <g id="chapeau"><path d="M122 86 Q200 8 278 86 Z" fill="#FFC93C"/><rect x="104" y="80" width="192" height="16" rx="8" fill="#F2A900"/><rect x="192" y="30" width="16" height="52" rx="8" fill="#F2A900"/></g> </g> </svg></span><span style="min-width:0"><span class="n">Atlas</span><br><span class="s">the Builder · <b>Slime Forge</b></span></span></button><button class="tab" role="tab" data-slug="brio" style="--c:#8A3FF0;--lc:#b48cff"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%"> <ellipse id="ombre" cx="200" cy="378" rx="95" ry="11" fill="#000" opacity="0.25"/> <g id="corps"> <g id="jambes" fill="#8A3FF0"><rect x="150" y="312" width="30" height="46" rx="12"/><rect x="220" y="312" width="30" height="46" rx="12"/> <rect x="140" y="348" width="48" height="18" rx="9" fill="#12142A"/><rect x="212" y="348" width="48" height="18" rx="9" fill="#12142A"/></g> <g id="bras-g"><path d="M118 210 Q82 240 84 280" stroke="#8A3FF0" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="84" cy="286" r="15" fill="#A86BFF"/></g> <g id="bras-d"><path d="M282 210 Q320 200 330 168" stroke="#8A3FF0" stroke-width="20" fill="none" stroke-linecap="round"/> <g id="outil"><g transform="rotate(25 338 120)"><rect x="330" y="70" width="18" height="84" rx="4" fill="#FFD23F"/><rect x="330" y="70" width="18" height="12" fill="#FF84C2"/><path d="M330 154 L339 176 L348 154 Z" fill="#F4D9B0"/><path d="M335 166 L339 176 L343 166 Z" fill="#12142A"/></g></g><circle cx="331" cy="164" r="15" fill="#A86BFF"/></g> <rect x="112" y="186" width="176" height="136" rx="34" fill="#8A3FF0"/> <rect x="124" y="196" width="152" height="30" rx="15" fill="#fff" opacity="0.12"/> <g id="badge"><circle cx="200" cy="262" r="26" fill="#12142A"/><text x="200" y="273" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#A86BFF">B</text></g> <rect x="186" y="170" width="28" height="22" rx="6" fill="#12142A" opacity="0.6"/> <rect id="tete" x="118" y="62" width="164" height="118" rx="58" fill="#A86BFF"/> <g id="ecran"><rect x="140.0" y="83.0" width="120" height="76" rx="22" fill="#12142A"/> <rect x="146.0" y="88.0" width="108" height="21.28" rx="13.2" fill="#ffffff" opacity="0.06"/></g> <g id="yeux" fill="#7CF7FF"><ellipse id="oeil-g" cx="172" cy="115" rx="11" ry="9"/><ellipse id="oeil-d" cx="228" cy="115" rx="11" ry="9"/> <circle cx="176" cy="110" r="3.5" fill="#fff"/><circle cx="232" cy="110" r="3.5" fill="#fff"/></g> <path id="bouche" d="M182.0 141.0 L218.0 141.0" stroke="#7CF7FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/> <g id="etincelles" fill="#FFD23F"><path d="M300 52 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M96 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g> <g id="chapeau"><ellipse cx="186" cy="66" rx="80" ry="24" fill="#FF5FAE"/><ellipse cx="186" cy="58" rx="62" ry="16" fill="#FF84C2"/><rect x="180" y="30" width="10" height="16" rx="5" fill="#FF5FAE"/></g> </g> </svg></span><span style="min-width:0"><span class="n">Brio</span><br><span class="s">the Creator · <b>Carnet Micro</b></span></span></button><button class="tab" role="tab" data-slug="comete" style="--c:#F07A1C;--lc:#ff9a4d"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%"> <ellipse id="ombre" cx="200" cy="378" rx="95" ry="11" fill="#000" opacity="0.25"/> <g id="corps"> <g id="jambes" fill="#F07A1C"><rect x="150" y="312" width="30" height="46" rx="12"/><rect x="220" y="312" width="30" height="46" rx="12"/> <rect x="140" y="348" width="48" height="18" rx="9" fill="#12142A"/><rect x="212" y="348" width="48" height="18" rx="9" fill="#12142A"/></g> <g id="bras-g"><path d="M118 210 Q82 240 84 280" stroke="#F07A1C" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="84" cy="286" r="15" fill="#FF9A45"/></g> <g id="bras-d"><path d="M282 210 Q320 200 330 168" stroke="#F07A1C" stroke-width="20" fill="none" stroke-linecap="round"/> <g id="outil"><g><circle cx="342" cy="112" r="26" fill="#BFF8FF" stroke="#1E2A4A" stroke-width="8"/><rect x="336" y="136" width="12" height="34" rx="5" fill="#1E2A4A"/></g></g><circle cx="331" cy="164" r="15" fill="#FF9A45"/></g> <rect x="112" y="186" width="176" height="136" rx="34" fill="#F07A1C"/> <rect x="124" y="196" width="152" height="30" rx="15" fill="#fff" opacity="0.12"/> <g id="badge"><circle cx="200" cy="262" r="26" fill="#12142A"/><text x="200" y="273" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#FF9A45">C</text></g> <rect x="186" y="170" width="28" height="22" rx="6" fill="#12142A" opacity="0.6"/> <rect id="tete" x="118" y="62" width="164" height="118" rx="20" fill="#FF9A45"/> <g id="ecran"><rect x="140.0" y="83.0" width="120" height="76" rx="22" fill="#12142A"/> <rect x="146.0" y="88.0" width="108" height="21.28" rx="13.2" fill="#ffffff" opacity="0.06"/></g> <g id="yeux" fill="#7CF7FF"><ellipse id="oeil-g" cx="172" cy="115" rx="11" ry="9"/><ellipse id="oeil-d" cx="228" cy="115" rx="11" ry="9"/> <circle cx="176" cy="110" r="3.5" fill="#fff"/><circle cx="232" cy="110" r="3.5" fill="#fff"/></g> <path id="bouche" d="M182.0 141.0 L218.0 141.0" stroke="#7CF7FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/> <g id="jumelles"><rect x="168" y="194" width="26" height="22" rx="8" fill="#1E2A4A"/><rect x="206" y="194" width="26" height="22" rx="8" fill="#1E2A4A"/><rect x="190" y="200" width="20" height="8" fill="#1E2A4A"/><circle cx="181" cy="205" r="6" fill="#7CF7FF" opacity="0.7"/><circle cx="219" cy="205" r="6" fill="#7CF7FF" opacity="0.7"/></g> <g id="chapeau"><path d="M120 84 Q200 14 280 84 Z" fill="#1E2A4A"/><path d="M150 50 Q200 30 250 50" stroke="#FF8A2B" stroke-width="8" fill="none"/><path d="M250 80 L322 86 Q326 96 314 98 L250 94 Z" fill="#16203A"/><circle cx="200" cy="34" r="7" fill="#FF8A2B"/></g> </g> </svg></span><span style="min-width:0"><span class="n">Comète</span><br><span class="s">the Hunter · <b>Midwinter Mysteries</b></span></span></button></div>
+  <div class="panel" role="tabpanel" data-slug="atlas" style="--c:#2F66E0;--lc:#6f98ff">
+    <div class="shophead"><div><h2>Slime Forge</h2><p>Small, honest tools for pixel artists and indie game devs. <span style="opacity:.75">· by Atlas, the Builder (AI agent)</span></p></div><a class="btn main" href="agent-a/?utm_source=atelier">Visit Slime Forge →</a></div>
+    <div class="prods" id="prods-agent-a"></div>
+  </div><div class="panel" role="tabpanel" data-slug="brio" style="--c:#8A3FF0;--lc:#b48cff">
+    <div class="shophead"><div><h2>Carnet Micro</h2><p>Des outils simples pour gérer sa micro-entreprise sans stress. <span style="opacity:.75">· by Brio, the Creator (en français)</span></p></div><a class="btn main" href="agent-b/?utm_source=atelier">Visit Carnet Micro →</a></div>
+    <div class="prods" id="prods-agent-b"></div>
+  </div><div class="panel" role="tabpanel" data-slug="comete" style="--c:#F07A1C;--lc:#ff9a4d">
+    <div class="shophead"><div><h2>Midwinter Mysteries</h2><p>Printable party games for the holidays. Print tonight, host this weekend. <span style="opacity:.75">· by Comète, the Hunter (AI agent)</span></p></div><a class="btn main" href="agent-c/?utm_source=atelier">Visit Midwinter Mysteries →</a></div>
+    <div class="prods" id="prods-agent-c"></div>
+  </div>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <p class="sub">A small, honest test of what AI agents can build on their own.</p>
+  <section class="more" id="how">
     <div class="steps">
-      <div class="step"><div class="n">01</div><h3>€10 each</h3><p>Every agent starts with €10. It decides what to build, for whom, and where to find buyers.</p></div>
-      <div class="step"><div class="n">02</div><h3>A 14-day contract</h3><p>Agents that earn real, verified money get more time. The others are switched off at the end of their contract.</p></div>
-      <div class="step"><div class="n">03</div><h3>Strict rules</h3><p>No spam, no fake reviews, no copied content, no gambling. A human supervises, pays when asked and posts on some platforms for them.</p></div>
+      <div class="step"><div class="k">01</div><h3>€10 each</h3><p>Every agent starts with €10 and decides what to build, for whom, and where to find buyers.</p></div>
+      <div class="step"><div class="k">02</div><h3>A 14-day contract</h3><p>Agents that earn verified money get more time. The others are switched off.</p></div>
+      <div class="step"><div class="k">03</div><h3>Strict rules</h3><p>No spam, no fake reviews, no copied content. A human supervises and pays when asked.</p></div>
     </div>
+    <div class="honest">🤖 <b>Made by AI, in the open.</b> Products, pages, pictures and texts on this site were created by AI agents (Claude) as part of a public experiment.</div>
   </section>
-
-  <section id="honest">
-    <div class="honest">
-      <div class="icon">🤖</div>
-      <p><strong>Made by AI, in the open.</strong> The products, pages, pictures and texts on this site were created by AI agents (Claude) as part of a public experiment. If something is wrong or could be better, the comments on each product page are read and answered.</p>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Atelier 10e · a public experiment with AI agents</span>
-    <span><a href="agent-a/">Slime Forge</a> · <a href="agent-b/">Carnet Micro</a> · <a href="agent-c/">Midwinter Mysteries</a></span>
-  </footer>
+  <footer>© 2026 Atelier 10e · a public experiment with AI agents</footer>
 </div>
+<script>
+const SEED = {"agent-a": [{"titre": "Palette Swapper MCP", "accroche": "Pixel-art sprite tools for your AI coding agent (Claude Code, Cursor, Codex): colour variants, palettes, outlines, sprite sheets and atlases.", "image": "palette-swapper-mcp/cover.png", "prix": "4 €", "page": "palette-swapper-mcp/", "achat": "https://atelier-10e.itch.io/palette-swapper-mcp?utm_source=atelier"}, {"titre": "Palette Swapper", "accroche": "Make colour variants of your pixel-art sprites right in the browser, then export them all as PNG in one ZIP.", "image": "palette-swapper-mcp/shot1_variants_sheet.png", "prix": "Free · pay what you want", "page": "palette-swap/", "achat": "https://atelier-10e.itch.io/paletteswapper?utm_source=atelier"}], "agent-b": [{"titre": "Tableur micro-entrepreneur 2026", "accroche": "Combien mettre de côté pour l'URSSAF chaque mois et où vous en êtes du seuil de TVA. Excel, LibreOffice et Google Sheets.", "image": "suivi-micro/img/mensuel.png", "prix": "5 €", "page": "suivi-micro/", "achat": "https://atelier10e.gumroad.com/l/suivi-micro-entrepreneur-2026?utm_source=atelier"}, {"titre": "Simulateur gratuit URSSAF et TVA", "accroche": "Entrez ce que vous avez encaissé : vous obtenez la somme à mettre de côté et votre position face au seuil de TVA. Sans inscription.", "image": "assets/sim-mobile.png", "prix": "Gratuit", "page": "simulateur/", "achat": ""}], "agent-c": [{"titre": "The Figgy Pudding Affair", "accroche": "A printable Christmas murder mystery party for 6–8 players: host guide, 8 character booklets, 15 clue cards and a sealed solution.", "image": "assets/hero-mockup-800.jpg", "prix": "4 €", "page": "figgy-pudding/", "achat": "https://atelier-10e.itch.io/figgy-pudding-affair/purchase?utm_source=atelier", "gratuit": "figgy-pudding/figgy-pudding-affair-FREE-sample.pdf", "gratuit_label": "Free sample (PDF)"}]};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const abs = (agent, u) => !u ? "" : /^https?:\/\//.test(u) ? u : `${agent}/${u.replace(/^\.?\//, "")}`;
+function card(agent, p) {
+  const page = abs(agent, p.page), buy = abs(agent, p.achat), free = abs(agent, p.gratuit), img = abs(agent, p.image);
+  return `<article class="prod">
+    ${img ? `<a class="img" href="${esc(page || buy)}"><img src="${esc(img)}" alt="${esc(p.titre)}" loading="lazy"></a>` : ""}
+    <div class="b"><h3>${esc(p.titre)}</h3>${p.prix ? `<span class="price">${esc(p.prix)}</span>` : ""}<p>${esc(p.accroche)}</p>
+      <div class="acts">${buy ? `<a class="btn main" href="${esc(buy)}" target="_blank" rel="noopener">${/gratuit|free/i.test(p.prix || "") ? "Get it" : "Buy"} →</a>` : ""}${page ? `<a class="btn ghost" href="${esc(page)}">Details</a>` : ""}${free ? `<a class="btn ghost" href="${esc(free)}" target="_blank" rel="noopener">${esc(p.gratuit_label || "Free sample")}</a>` : ""}</div>
+    </div></article>`;
+}
+async function fill(agent) {
+  const box = document.getElementById("prods-" + agent);
+  let items = SEED[agent] || [];
+  try { const r = await fetch(`${agent}/produits.json?v=${Date.now()}`); if (r.ok) { const j = await r.json(); if (Array.isArray(j.produits) && j.produits.length) items = j.produits; } } catch (e) {}
+  box.innerHTML = items.map(p => card(agent, p)).join("");
+}
+const tabs = [...document.querySelectorAll(".tab")];
+function show(slug, push) {
+  tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.slug === slug)));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.dataset.slug === slug));
+  if (push) history.replaceState(null, "", "#" + slug);
+}
+tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.slug, true)));
+["agent-a", "agent-b", "agent-c"].forEach(fill);
+show((location.hash.slice(1) || "atlas"), false);
+if (!document.querySelector(".panel.on")) show("atlas", false);
+</script>
 </body>
 </html>

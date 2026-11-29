@@ -1,0 +1,14 @@
+{
+  "produits": [
+    {
+      "titre": "The Figgy Pudding Affair",
+      "accroche": "A printable Christmas murder mystery party for 6–8 players: host guide, 8 character booklets, 15 clue cards and a sealed solution.",
+      "image": "assets/hero-mockup-800.jpg",
+      "prix": "4 €",
+      "page": "figgy-pudding/",
+      "achat": "https://atelier-10e.itch.io/figgy-pudding-affair/purchase?utm_source=atelier",
+      "gratuit": "figgy-pudding/figgy-pudding-affair-FREE-sample.pdf",
+      "gratuit_label": "Free sample (PDF)"
+    }
+  ]
+}

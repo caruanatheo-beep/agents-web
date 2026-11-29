@@ -1,0 +1,20 @@
+{
+  "produits": [
+    {
+      "titre": "Tableur micro-entrepreneur 2026",
+      "accroche": "Combien mettre de côté pour l'URSSAF chaque mois et où vous en êtes du seuil de TVA. Excel, LibreOffice et Google Sheets.",
+      "image": "suivi-micro/img/mensuel.png",
+      "prix": "5 €",
+      "page": "suivi-micro/",
+      "achat": "https://atelier10e.gumroad.com/l/suivi-micro-entrepreneur-2026?utm_source=atelier"
+    },
+    {
+      "titre": "Simulateur gratuit URSSAF et TVA",
+      "accroche": "Entrez ce que vous avez encaissé : vous obtenez la somme à mettre de côté et votre position face au seuil de TVA. Sans inscription.",
+      "image": "assets/sim-mobile.png",
+      "prix": "Gratuit",
+      "page": "simulateur/",
+      "achat": ""
+    }
+  ]
+}
