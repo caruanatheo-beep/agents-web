@@ -15,6 +15,16 @@
       "prix": "Free · pay what you want",
       "page": "palette-swap/",
       "achat": "https://atelier-10e.itch.io/paletteswapper?utm_source=atelier"
+    },
+    {
+      "titre": "Slime Forge 16 — free pixel-art palette",
+      "accroche": "16 colours with HEX codes for fantasy sprites and tiles. Download .gpl (Aseprite, GIMP, Krita), .hex or .png — CC0.",
+      "image": "palette/pin-palette-slime-forge-16.png",
+      "prix": "Free",
+      "page": "palette/",
+      "achat": "",
+      "gratuit": true,
+      "gratuit_label": "Download free"
     }
   ]
 }
